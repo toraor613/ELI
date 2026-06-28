@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תיק עבודות - מעצבת גרפית</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            color: #111;
+            margin-bottom: 0.5rem;
+        }
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .gallery-title {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #333;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .item-info {
+            padding: 1rem;
+        }
+        .item-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .item-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #111;
+            color: #fff;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>שם המעצבת</h1>
+        <p>מעצבת גרפית | מומחית פוטושופ ואינדיזיין</p>
+    </header>
+
+    <div class="container">
+        <h2 class="gallery-title">פרויקטים נבחרים</h2>
+        
+        <div class="gallery">
+            <!-- פרויקט 1 -->
+            <div class="gallery-item">
+                <img src="project1.jpg" alt="תיאור העבודה">
+                <div class="item-info">
+                    <h3>עיצוב קטלוג</h3>
+                    <p>פרויקט עיצוב ועימוד באינדיזיין</p>
+                </div>
+            </div>
+
+            <!-- פרויקט 2 -->
+            <div class="gallery-item">
+                <img src="project2.jpg" alt="תיאור העבודה">
+                <div class="item-info">
+                    <h3>עיבוד תמונה ומיתוג</h3>
+                    <p>עבודת פוטושופ יצירתית</p>
+                </div>
+            </div>
+
+            <!-- פרויקט 3 -->
+            <div class="gallery-item">
+                <img src="project3.jpg" alt="תיאור העבודה">
+                <div class="item-info">
+                    <h3>מודעת פרסום</h3>
+                    <p>עיצוב מודעה שיווקית</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© כל הזכויות שמורות לשם המעצבת</p>
+    </footer>
+
+</body>
+</html>
