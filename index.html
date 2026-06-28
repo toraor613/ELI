@@ -1,241 +1,742 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="he">
+<html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>סטודיו לעיצוב - תיק עבודות</title>
-    <!-- חיבור לפונט מודרני של גוגל בעברית -->
+    <title>פורטפוליו | מעצבת גרפית</title>
+    
+    <!-- פונטים מבית Google Fonts המתאימים לעברית מודרנית ונקייה -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700;800&display=swap" rel="family">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;800&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+
     <style>
+        /* הגדרת משתני עיצוב קבועים למראה מהודק */
+        :root {
+            --bg-color: #080808;
+            --card-bg: #121212;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8e8e93;
+            --accent-color: #ff4d15; /* כתום יצירתי בעל נוכחות גבוהה */
+            --accent-hover: #e03c05;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* אתחול והגדרות בסיס */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Assistant', sans-serif;
         }
-        body {
-            background-color: #0b0b0b;
-            color: #ffffff;
-            line-height: 1.6;
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Assistant', sans-serif;
             overflow-x: hidden;
         }
-        /* נאבבר / תפריט עליון */
+
+        body {
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* כותרות בסגנון דרמטי */
+        h1, h2, h3 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        /* תפריט ניווט עליון מרחף ונקי */
         nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 2rem 4rem;
-            border-bottom: 1px solid #1a1a1a;
+            padding: 0 5%;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(8, 8, 8, 0.7);
         }
+
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 800;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-        .nav-links a {
-            color: #888;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-size: 1rem;
-        }
-        .nav-links a:hover {
-            color: #fff;
-        }
-
-        /* אזור פתיחה - Hero */
-        .hero {
-            padding: 8rem 4rem 4rem 4rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            max-width: 800px;
-        }
-        .hero p {
-            font-size: 1.5rem;
-            color: #888;
-            max-width: 600px;
-            font-weight: 300;
-        }
-
-        /* אזור הגלריה המתקדמת */
-        .portfolio-section {
-            padding: 4rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .section-title {
-            font-size: 1.2rem;
-            color: #888;
-            text-transform: uppercase;
-            margin-bottom: 3rem;
-            letter-spacing: 2px;
+            letter-spacing: -0.02em;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 8px;
         }
-        .section-title::after {
-            content: "";
-            display: block;
-            height: 1px;
-            background: #222;
-            flex-grow: 1;
+
+        .logo::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
         }
-        
-        /* רשת גלריה א-סימטרית מודרנית */
-        .grid {
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        /* קו תחתון מונפש שיוצא מהמרכז */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: transparent;
+            border: 1px solid var(--text-primary);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--text-primary);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+        }
+
+        /* אזור ה-Hero: כניסה חדה וטיפוגרפיה דרמטית */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 5% 60px 5%;
+            position: relative;
+        }
+
+        .hero-tag {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            line-height: 1.05;
+            margin-bottom: 40px;
+            max-width: 1100px;
+        }
+
+        .hero-title span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-primary);
+        }
+
+        .hero-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 450px;
+        }
+
+        .scroll-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .scroll-indicator svg {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(6px); }
+            60% { transform: translateY(3px); }
+        }
+
+        /* באנר טקסט רץ (Marquee Effect) - להענקת דינמיות בין אזורים */
+        .marquee {
+            overflow: hidden;
+            background: #101010;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+            display: flex;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marqueeAnimation 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-family: 'Rubik', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+        }
+
+        .marquee-content span::after {
+            content: "✦";
+            margin-right: 2rem;
+            color: var(--accent-color);
+        }
+
+        @keyframes marqueeAnimation {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); } /* כיוון מותאם ל-RTL */
+        }
+
+        /* אזור תיק עבודות - גריד א-סימטרי מתקדם */
+        .portfolio {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .section-title {
+            font-size: 3rem;
+        }
+
+        .portfolio-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 4rem;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 40px;
         }
-        .grid-item {
-            display: block;
-            text-decoration: none;
-            color: inherit;
+
+        /* עיצוב כרטיס עבודה יוקרתי */
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
             cursor: pointer;
         }
-        /* יוצר את האפקט של גבהים שונים כמו באתרים מתקדמים */
-        .grid-item:nth-child(even) {
-            margin-top: 4rem;
+
+        /* יצירת אי-סימטריה עיצובית בגריד */
+        .project-card.wide {
+            grid-column: span 8;
         }
-        .image-wrapper {
-            position: relative;
+
+        .project-card.tall {
+            grid-column: span 4;
+        }
+
+        .project-card.normal {
+            grid-column: span 6;
+        }
+
+        .project-image-wrapper {
             width: 100%;
-            height: 500px;
+            aspect-ratio: 16 / 10;
             overflow: hidden;
-            background-color: #111;
-            border-radius: 4px;
+            position: relative;
         }
-        .grid-item img {
+
+        .project-card.tall .project-image-wrapper {
+            aspect-ratio: 4 / 5;
+        }
+
+        .project-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-        .grid-item:hover img {
-            transform: scale(1.03);
-        }
-        .item-details {
-            margin-top: 1.5rem;
-        }
-        .item-category {
-            font-size: 0.9rem;
-            color: #888;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-        .item-title {
-            font-size: 1.5rem;
-            font-weight: 700;
+            filter: grayscale(100%);
+            transition: var(--transition-smooth);
         }
 
-        /* פוטר */
-        footer {
-            padding: 6rem 4rem 3rem 4rem;
-            border-top: 1px solid #1a1a1a;
-            max-width: 1400px;
-            margin: 8rem auto 0 auto;
+        /* מעברי צבע מתוחכמים ב-Hover */
+        .project-card:hover .project-image {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: linear-gradient(180deg, rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 1) 100%);
+        }
+
+        .project-category {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 0.05em;
+        }
+
+        .project-title {
+            font-size: 1.6rem;
+            font-weight: 700;
             display: flex;
             justify-content: space-between;
-            color: #444;
+            align-items: center;
+        }
+
+        .project-arrow {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            transition: var(--transition-smooth);
+            transform: rotate(0deg);
+        }
+
+        /* הזזת החץ כלפי מעלה ושמאלה בהובר (כיוון קריאה עברי) */
+        .project-card:hover .project-arrow {
+            transform: translate(-5px, -5px) rotate(-45deg);
+            stroke: var(--accent-color);
+        }
+
+        .project-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transform: translateY(-8px);
+        }
+
+        /* אזור "אודות" בעיצוב מפוצל ונקי */
+        .about {
+            padding: 100px 5%;
+            background-color: #0c0c0c;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .about-title {
+            font-size: 3rem;
+        }
+
+        .about-p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            border-right: 2px solid var(--accent-color);
+            padding-right: 20px;
+        }
+
+        .stat-number {
+            font-family: 'Rubik', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .about-image-container {
+            position: relative;
+            aspect-ratio: 1;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .about-placeholder-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+        }
+
+        /* הנעה חזקה לפעולה ויצירת קשר */
+        .contact {
+            padding: 120px 5%;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-tag {
+            color: var(--accent-color);
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 40px;
+            max-width: 800px;
+        }
+
+        /* כפתור "תנו גז" ייחודי המזכיר את סגנון הסטודיו */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 20px 45px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            box-shadow: 0 10px 30px rgba(255, 77, 21, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-hover);
+            transform: scale(1.05) translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 77, 21, 0.4);
+        }
+
+        .cta-button svg {
+            transition: var(--transition-smooth);
+        }
+
+        .cta-button:hover svg {
+            transform: translateX(-8px); /* תזוזת חץ שמאל בעברית */
+        }
+
+        /* עיצוב ה-Footer */
+        footer {
+            padding: 40px 5%;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-secondary);
             font-size: 0.9rem;
         }
 
-        /* התאמה לניידים */
+        .footer-credits a {
+            color: var(--text-primary);
+        }
+
+        .footer-credits a:hover {
+            color: var(--accent-color);
+        }
+
+        /* התאמות מלאות למכשירים ניידים */
+        @media (max-width: 1024px) {
+            .project-card.wide, .project-card.tall, .project-card.normal {
+                grid-column: span 12;
+            }
+            .about {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+        }
+
         @media (max-width: 768px) {
-            nav { padding: 1.5rem; }
-            .hero { padding: 4rem 1.5rem; }
-            .hero h1 { font-size: 2.5rem; }
-            .portfolio-section { padding: 1.5rem; }
-            .grid { grid-template-columns: 1fr; gap: 2rem; }
-            .grid-item:nth-child(even) { margin-top: 0; }
-            .image-wrapper { height: 350px; }
-            footer { padding: 3rem 1.5rem; flex-direction: column; gap: 1rem; }
+            nav {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none; /* ניתן להרחיב לתפריט המבורגר בהמשך */
+            }
+            .hero-title {
+                font-size: 3rem;
+            }
+            .hero-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .section-title, .about-title {
+                font-size: 2.2rem;
+            }
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        /* אנימציות כניסה חלקה לחשיפת תוכן בגלילה */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
 
+    <!-- תפריט עליון מרחף -->
     <nav>
-        <div class="logo">סטודיו שמות</div>
+        <div class="logo">רוני אור</div>
         <ul class="nav-links">
-            <li><a href="#work">עבודות</a></li>
+            <li><a href="#hero" class="active">בית</a></li>
+            <li><a href="#portfolio">עבודות</a></li>
             <li><a href="#about">אודות</a></li>
-            <li><a href="#contact">יצירת קשר</a></li>
+            <li><a href="#contact">דברו איתי</a></li>
         </ul>
+        <button class="nav-cta" onclick="location.href='#contact'">בואו נדבר</button>
     </nav>
 
-    <div class="hero">
-        <h1>אנחנו יוצרים חוויות ויזואליות ומותגים בלתי נשכחים.</h1>
-        <p>מתמחים בעיצוב גרפי, מיתוג עסקי, עימוד קטלוגים ועיבוד תמונה מתקדמים.</p>
+    <!-- אזור Hero דרמטי -->
+    <section class="hero" id="hero">
+        <div class="hero-tag">מעצבת גרפית & ארט דירקטור</div>
+        <h1 class="hero-title">מעצבת זהות ויזואלית <span>שמפרקת את השקט</span> ומייצרת נוכחות.</h1>
+        
+        <div class="hero-footer">
+            <p class="hero-desc">מתמחה במיתוג קונספטואלי, חוויות דיגיטליות ייחודיות וארט דירקשן לחברות שרוצות להעז.</p>
+            <div class="scroll-indicator">
+                <span>גללו למטה</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5V19M12 19L5 12M12 19L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- באנר טקסט רץ יוקרתי (Marquee) -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>BRANDING</span>
+            <span>DIGITAL DESIGN</span>
+            <span>CREATIVE DIRECTION</span>
+            <span>VISUAL IDENTITY</span>
+            <span>CONCEPT</span>
+            <!-- שכפול לשם תנועה חלקה -->
+            <span>BRANDING</span>
+            <span>DIGITAL DESIGN</span>
+            <span>CREATIVE DIRECTION</span>
+            <span>VISUAL IDENTITY</span>
+            <span>CONCEPT</span>
+        </div>
     </div>
 
-    <section class="portfolio-section" id="work">
-        <div class="section-title">פרויקטים נבחרים</div>
-        
-        <div class="grid">
-            <!-- פרויקט 1 -->
-            <div class="grid-item">
-                <div class="image-wrapper">
-                    <img src="project1.jpg" alt="שם הפרויקט">
+    <!-- גריד תיק עבודות א-סימטרי -->
+    <section class="portfolio" id="portfolio">
+        <div class="section-header reveal">
+            <h2 class="section-title">פרויקטים נבחרים</h2>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- כרטיס רחב (Wide) -->
+            <div class="project-card wide reveal">
+                <div class="project-image-wrapper">
+                    <!-- תמונת דוגמה איכותית - יש להחליף בנכסים של הגיסה -->
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="שפה מותגית - סטודיו מקדמיה" class="project-image">
                 </div>
-                <div class="item-details">
-                    <div class="item-category">מיתוג וזהות תאגידית</div>
-                    <div class="item-title">שם פרויקט ראשון</div>
+                <div class="project-info">
+                    <span class="project-category">מיתוג ואסטרטגיה</span>
+                    <h3 class="project-title">
+                        סטודיו מקדמיה – שפה מותגית חדשה
+                        <svg class="project-arrow" viewBox="0 0 24 24"><path d="M19 12H5M5 12L12 19M5 12L12 5"/></svg>
+                    </h3>
                 </div>
             </div>
 
-            <!-- פרויקט 2 -->
-            <div class="grid-item">
-                <div class="image-wrapper">
-                    <img src="project2.jpg" alt="שם הפרויקט">
+            <!-- כרטיס אנכי (Tall) -->
+            <div class="project-card tall reveal">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=600&q=80" alt="אריזות מוצר" class="project-image">
                 </div>
-                <div class="item-details">
-                    <div class="item-category">עימוד ואינדיזיין</div>
-                    <div class="item-title">עיצוב קטלוג אופנה</div>
-                </div>
-            </div>
-
-            <!-- פרויקט 3 -->
-            <div class="grid-item">
-                <div class="image-wrapper">
-                    <img src="project3.jpg" alt="שם הפרויקט">
-                </div>
-                <div class="item-details">
-                    <div class="item-category">אריזה ומיתוג</div>
-                    <div class="item-title">עיצוב אריזות מוצר</div>
+                <div class="project-info">
+                    <span class="project-category">עיצוב אריזות</span>
+                    <h3 class="project-title">
+                        סדרת מוצרי פרימיום
+                        <svg class="project-arrow" viewBox="0 0 24 24"><path d="M19 12H5M5 12L12 19M5 12L12 5"/></svg>
+                    </h3>
                 </div>
             </div>
 
-            <!-- פרויקט 4 -->
-            <div class="grid-item">
-                <div class="image-wrapper">
-                    <img src="project4.jpg" alt="שם הפרויקט">
+            <!-- כרטיס רגיל (Normal) -->
+            <div class="project-card normal reveal">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80" alt="מגזין תרבות" class="project-image">
                 </div>
-                <div class="item-details">
-                    <div class="item-category">עריכת פוטושופ יצירתית</div>
-                    <div class="item-title">קמפיין ויזואלי דיגיטלי</div>
+                <div class="project-info">
+                    <span class="project-category">פרינט ומערכות רשת</span>
+                    <h3 class="project-title">
+                        מגזין לורם איפסום
+                        <svg class="project-arrow" viewBox="0 0 24 24"><path d="M19 12H5M5 12L12 19M5 12L12 5"/></svg>
+                    </h3>
+                </div>
+            </div>
+
+            <!-- כרטיס רגיל (Normal) -->
+            <div class="project-card normal reveal">
+                <div class="project-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" alt="ממשק דיגיטלי" class="project-image">
+                </div>
+                <div class="project-info">
+                    <span class="project-category">UI / UX</span>
+                    <h3 class="project-title">
+                        אפליקציה חברתית
+                        <svg class="project-arrow" viewBox="0 0 24 24"><path d="M19 12H5M5 12L12 19M5 12L12 5"/></svg>
+                    </h3>
                 </div>
             </div>
         </div>
     </section>
 
+    <!-- אזור אודות מפוצל -->
+    <section class="about" id="about">
+        <div class="about-text reveal">
+            <h2 class="about-title">על המקלדת והעכבר</h2>
+            <p class="about-p">אני מאמינה שעיצוב טוב הוא לא רק יפה, אלא קודם כל מספר סיפור מהודק. אחרי שנים של יצירה ועבודה מול מותגים מקומיים ובינלאומיים, אני משלבת בין עולמות האסטרטגיה, האומנות והדיגיטל כדי לייצר שפה חזותית שלא משאירה מקום לספק.</p>
+            
+            <div class="about-stats">
+                <div class="stat-item">
+                    <div class="stat-number">5+</div>
+                    <div class="stat-label">שנות ניסיון</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">80+</div>
+                    <div class="stat-label">לקוחות מרוצים</div>
+                </div>
+            </div>
+        </div>
+        <div class="about-image-container reveal">
+            <!-- כאן יונח פורטרט אישי או דימוי אבסטרקטי משלים -->
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="רוני אור" class="about-placeholder-img">
+        </div>
+    </section>
+
+    <!-- הנעה מסיבית לפעולה (בסגנון "יאלה, תנו גז!") -->
+    <section class="contact" id="contact">
+        <div class="contact-tag reveal">יש לכם רעיון בראש?</div>
+        <h2 class="contact-title reveal">בואו נהפוך את המותג שלכם לסיפור שכולם ידברו עליו.</h2>
+        <div class="reveal">
+            <!-- כפתור מעוצב בעברית עם מעבר חץ שמאלה (RTL-optimized) -->
+            <button class="cta-button" onclick="location.href='mailto:toraor613@gmail.com'">
+                <span>יאלה, תנו גז!</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- פוטר נקי ומינימליסטי -->
     <footer>
-        <div>© 2026 סטודיו שמות. כל הזכויות שמורות.</div>
-        <div>מעוצב ומפותח בצורה נקייה</div>
+        <div>© 2026 רוני אור. כל הזכויות שמורות.</div>
+        <div class="footer-credits">אפיון ופיתוח: <a href="https://toraor613.github.io" target="_blank">toraor613</a></div>
     </footer>
 
+    <!-- קוד JavaScript קל לחשיפת אלמנטים בגלילה (Scroll Reveal) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const reveals = document.querySelectorAll('.reveal');
+
+            function checkReveal() {
+                const triggerBottom = window.innerHeight * 0.85;
+                reveals.forEach(reveal => {
+                    const revealTop = reveal.getBoundingClientRect().top;
+                    if(revealTop < triggerBottom) {
+                        reveal.classList.add('active');
+                    }
+                });
+            }
+
+            // הפעלה ראשונית ורישום לאירוע גלילה
+            checkReveal();
+            window.addEventListener('scroll', checkReveal);
+        });
+    </script>
 </body>
 </html>
